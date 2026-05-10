@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NYC Apartment Digest</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f9fafb; margin: 0; padding: 24px; color: #111827; }
+    .container { max-width: 600px; margin: 0 auto; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    .header { background: #0284c7; color: #fff; padding: 24px 32px; }
+    .header h1 { margin: 0 0 4px; font-size: 20px; }
+    .header p { margin: 0; opacity: 0.85; font-size: 14px; }
+    .listing { padding: 20px 32px; border-bottom: 1px solid #e5e7eb; }
+    .listing:last-child { border-bottom: none; }
+    .listing-address { font-weight: 600; font-size: 15px; margin: 0 0 4px; }
+    .listing-meta { color: #6b7280; font-size: 13px; margin: 0 0 8px; }
+    .score-badge { display: inline-block; background: #0284c7; color: #fff; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 12px; }
+    .badge-stabilized { display: inline-block; background: #059669; color: #fff; font-size: 11px; padding: 2px 6px; border-radius: 10px; margin-left: 6px; }
+    .footer { padding: 20px 32px; background: #f3f4f6; font-size: 12px; color: #9ca3af; text-align: center; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>{{ count }} New Listings — {{ date }}</h1>
+    <p>Top-scoring new NYC apartments from your daily search</p>
+  </div>
+
+  {% for listing in listings %}
+  <div class="listing">
+    <p class="listing-address">{{ listing.address }}</p>
+    <p class="listing-meta">{{ listing.neighborhood }} · {{ listing.price }}/mo · {{ listing.beds|int }}bd / {{ listing.baths|int }}ba</p>
+    <span class="score-badge">Score {{ listing.score }}</span>
+    {% if listing.rent_stabilized %}
+    <span class="badge-stabilized">Rent Stabilized</span>
+    {% endif %}
+  </div>
+  {% endfor %}
+
+  <div class="footer">
+    NYC Apartment Finder · <a href="http://localhost:3000">Open Dashboard</a>
+  </div>
+</div>
+</body>
+</html>
